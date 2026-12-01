@@ -21,7 +21,7 @@ if pending_path.exists():
   info=subprocess.check_output([str(aapt),'dump','badging',str(apk)],text=True)
   if not re.search(r"package: name='br.com.denny.camera' versionCode='"+str(int(pending['versionCode']))+r"' versionName='"+re.escape(pending['versionName'])+r"'",info):raise SystemExit('Versao pendente incorreta')
   def api(path,method='GET',body=None,binary=False):
-   address=path if path.startswith('https://uploads.github.com/repos/SrDanvers/camera15pro-atualizacoes/') else 'https://api.github.com/repos/SrDanvers/camera15pro-atualizacoes/'+path
+   address=path if path.startswith('https://uploads.github.com/repos/DennyXimenes/camera15pro-atualizacoes/') else 'https://api.github.com/repos/DennyXimenes/camera15pro-atualizacoes/'+path
    payload=body if binary else json.dumps(body).encode() if body is not None else None
    request=urllib.request.Request(address,data=payload,method=method,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/vnd.android.package-archive' if binary else 'application/json','User-Agent':'CameraPublisher'})
    with urllib.request.urlopen(request,timeout=120) as response:return json.load(response)
@@ -39,7 +39,7 @@ if release.get('prerelease') or release.get('draft'): raise SystemExit('Somente 
 assets=[a for a in release['assets'] if a['name'].endswith('.apk')]
 if len(assets)!=1:raise SystemExit('Anexe exatamente um APK assinado antes de publicar a release')
 asset=assets[0];url=asset['browser_download_url']
-if not url.startswith('https://github.com/SrDanvers/camera15pro-atualizacoes/releases/download/'):raise SystemExit('Repositorio inesperado')
+if not url.startswith('https://github.com/DennyXimenes/camera15pro-atualizacoes/releases/download/'):raise SystemExit('Repositorio inesperado')
 data=urllib.request.urlopen(url,timeout=60).read(100*1024*1024+1)
 if len(data)>100*1024*1024:raise SystemExit('APK grande demais')
 pathlib.Path('camera.apk').write_bytes(data)
